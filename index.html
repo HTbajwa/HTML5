@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Output tag in form for dynamic values</h1>
+
+    <form oninput="result.value=parseInt(a.value)+parseInt(b.value)">
+      <input type="number" id="a" value="1" />+
+      <input type="number" id="b" value="4" />=
+      <output name="result">5</output>
+      <label>Password:</label>
+      <input type="password" name="password" required pattern=".{6,}" />
+
+      <button type="submit">Submit</button>
+    </form>
+    <h1>Poster thumbnail for image</h1>
+    <video
+      width="300"
+      height="300"
+      muted
+      src="food.mp4"
+      controls
+      poster="https://media.istockphoto.com/id/184103864/photo/clouds-on-sky.jpg?s=1024x1024&w=is&k=20&c=n09_q789C4LPvey3op74SGkt3-OgmR8r-giT5jiEWeA="
+    ></video>
+
+    <h1>Canvas</h1>
+    <canvas
+      id="mycanvas"
+      width="200"
+      height="300"
+      style="border: 1px solid black"
+    ></canvas>
+    <canvas
+      id="mycanvas1"
+      width="200"
+      height="300"
+      style="border: 1px solid black"
+    ></canvas>
+    <canvas
+      id="mycanvas2"
+      width="200"
+      height="300"
+      style="border: 1px solid black"
+    ></canvas>
+    <h1>Scalable vector graphics (SVG)</h1>
+    <svg width="100" height="300">
+      <circle
+        cx="50"
+        cy="50"
+        r="40"
+        stroke="green"
+        fill="yellow"
+        stroke-width="4"
+      ></circle>
+    </svg>
+    <svg width="400" height="400">
+      <rect
+        rx="50"
+        ry="50"
+        x="2"
+        y="5"
+        stroke="green"
+        fill="yellow"
+        stroke-width="2"
+        width="300"
+        height="300"
+      ></rect>
+    </svg>
+
+    <h1>Get correct location</h1>
+    <button onclick="getMyLocation()">Get My Location</button>
+    <p id="output"></p>
+
+<h1>Picture tag browser choose the one</h1>
+
+<picture>
+    <source srcset="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmxbhQpDEuFsnVwrYGw3432VO3RCI_hVo71A&s" media="(min-width:800px)">
+<source srcset="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaS9mv18Jd27qrOZxeW56_gVaYoD0mPoWBvLImeKPZFurWtUosKmGn8aOjpasWF3QQE8Q&usqp=CAU" media="(max-width:799px)">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaS9mv18Jd27qrOZxeW56_gVaYoD0mPoWBvLImeKPZFurWtUosKmGn8aOjpasWF3QQE8Q&usqp=CAU" alt="responsive image"/>
+</picture>
+
+
+
+
+<p title="This is a a title tag used in p">Hover</p>
+
+<p contenteditable="true">You can edit this text contenteditable is used</p>
+
+<p draggable="true">Drag me!</p>
+<p hidden>This content is hidden</p>
+<textarea spellcheck="true">Typeee text here spellcheck</textarea>
+
+<button tabindex="2">click 1</button>
+<button tabindex="1">Click 2</button>
+<p translate="yes">translate it or not using attribute translate</p>
+
+
+<p data-user="123" data-role="admin">User Info</p>
+
+
+    <script>
+      function getMyLocation() {
+        if (navigator.geolocation) {
+            console.log("Geolocation supported")
+          navigator.geolocation.getCurrentPosition(showPosition, showError);
+        } else {
+             console.log("Geolocation not supported")
+          document.getElementById("output").innerHTML = "geolocation error";
+        }
+
+        function showPosition(position) {
+            console.log(position)
+          document.getElementById("output").innerText =
+            "latitude:" +
+            position.coords.latitude +
+            "longitude:" +
+            position.coords.longitude;
+        }
+
+        function showError(error) {
+          document.getElementById("output").innerHTML = "error"+ error.message;
+        }
+      }
+
+      const canvas = document.getElementById("mycanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "blue";
+      // fillRect(x,y,width,height)
+      ctx.fillRect(50, 50, 100, 150);
+
+      const canvas1 = document.getElementById("mycanvas1");
+      const ctx1 = canvas1.getContext("2d");
+      ctx1.beginPath();
+      // arc x,y,radius,startAngle,endAngle
+      ctx1.arc(100, 100, 50, 0, Math.PI * 2);
+      ctx1.fillStyle = "green";
+      ctx1.fill();
+
+      const canvas2 = document.getElementById("mycanvas2");
+      const ctx2 = canvas2.getContext("2d");
+
+      ctx2.beginPath();
+      // x,y position from starting point
+      ctx2.moveTo(10, 10);
+      // x,y position from ending point
+      ctx2.lineTo(150, 80);
+      ctx2.stroke();
+    </script>
+  </body>
+</html>
